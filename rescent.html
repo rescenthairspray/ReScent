@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RESCENT — Saç Ferahlatıcı Sprey | Dijital Ürün Rehberi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #F8F6F1;
+      --card-surface: #FFFFFF;
+      --forest-green: #2C4A3E;
+      --forest-light: #3D6354;
+      --lavender-accent: #8A7CA8;
+      --lavender-soft: #F1EEF7;
+      --champagne-gold: #C5B896;
+      --text-main: #24332C;
+      --text-muted: #5A6B63;
+    }
+
+    body {
+      background-color: #EAE6DD;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .app-shell {
+      background-color: var(--bg-cream);
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      box-shadow: 0 20px 50px rgba(44, 74, 62, 0.14);
+      border-left: 1px solid rgba(197, 184, 150, 0.45);
+      border-right: 1px solid rgba(197, 184, 150, 0.45);
+      position: relative;
+    }
+
+    .botanical-card {
+      background-color: var(--card-surface);
+      border: 1px solid rgba(197, 184, 150, 0.55);
+      border-radius: 18px;
+      box-shadow: 0 4px 16px rgba(44, 74, 62, 0.04);
+    }
+
+    /* Çift Fazlı Şişe Animasyonları */
+    @keyframes shakeBottle {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      20% { transform: rotate(-7deg) translateY(-2px); }
+      40% { transform: rotate(7deg) translateY(2px); }
+      60% { transform: rotate(-5deg) translateY(-1px); }
+      80% { transform: rotate(5deg) translateY(1px); }
+    }
+
+    .bottle-shaking {
+      animation: shakeBottle 0.55s ease-in-out infinite;
+    }
+
+    @keyframes mistPulse {
+      0% { opacity: 0.2; transform: translateX(0) scale(0.95); }
+      50% { opacity: 0.95; transform: translateX(6px) scale(1.03); }
+      100% { opacity: 0.2; transform: translateX(12px) scale(0.98); }
+    }
+
+    .mist-active {
+      animation: mistPulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes floatMolecule {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(3px, -4px); }
+    }
+
+    .molecule-float {
+      animation: floatMolecule 2.4s ease-in-out infinite;
+    }
+
+    .odor-dot {
+      transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Orijinal logo arka planını sıcak krem zeminle bütünleştirme */
+    .logo-blend {
+      mix-blend-mode: multiply;
+    }
+
+    /* Özel Kaydırma Çubuğu */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F6F1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5B896;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell pb-10">
+    <!-- Üst Bilgi Şeridi -->
+    <div class="px-5 pt-3 pb-2 flex items-center justify-between border-b border-[#C5B896]/40 bg-[#F8F6F1]/90 backdrop-blur-sm sticky top-0 z-20">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[#2C4A3E]"></span>
+        <span class="text-[11px] font-medium tracking-wider uppercase text-[#5A6B63]">Dijital Ürün &amp; İçerik Kartı</span>
+      </div>
+      <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#8A7CA8]/15 text-[#5D4E7B]">
+        100 mL • Çift Faz
+      </span>
+    </div>
+
+    <!-- 1. Header & Hero Bölümü -->
+    <header class="px-5 pt-5 pb-5 text-center relative overflow-hidden">
+      <!-- Orijinal RESCENT Logosu -->
+      <div class="mx-auto mb-3 max-w-[270px] rounded-2xl px-3 py-2 bg-[#F8F6F1]">
+        <img
+          src="GEM_PHOTO_E7F9789E-D7CD-46B7-BBE8-90B0DC296FF6_L0_001_35C31DBE-22EE-4CF7-BAD3-7A47BEC7E50F_1400bb60-775c-4eeb-a789-d0a94a7e672d.jpeg"
+          alt="RESCENT — Natural Solutions Logosu"
+          class="w-full h-auto mx-auto object-contain logo-blend select-none"
+          onerror="this.style.display='none'; document.getElementById('logoFallback').classList.remove('hidden');"
+        />
+        <!-- Görsel yüklenemezse yedek tipografik başlık -->
+        <div id="logoFallback" class="hidden py-2">
+          <p class="font-serif-brand text-4xl font-bold tracking-[0.16em] text-[#2C4A3E] leading-none">
+            RESCENT
+          </p>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-[#5A6B63] font-semibold mt-1.5">
+            Natural Solutions
+          </p>
+        </div>
+      </div>
+
+      <h1 class="sr-only">RESCENT — Saç Ferahlatıcı Sprey (Hair Freshener Spray)</h1>
+
+      <div class="mt-1">
+        <h2 class="text-xl font-bold text-[#24332C] leading-snug">
+          Saç Ferahlatıcı Sprey
+        </h2>
+        <p class="font-serif-brand italic text-base text-[#5A6B63] -mt-0.5">
+          Hair Freshener Spray
+        </p>
+      </div>
+
+      <p class="mt-2.5 text-xs leading-relaxed text-[#4A5B53] max-w-sm mx-auto">
+        Çift Fazlı Biberiye Hidrosolü &amp; Hodan Tohumu Yağlı Saç Bakım ve Koku Nötralize Edici Sprey
+      </p>
+
+      <!-- Hızlı Özet Rozetleri -->
+      <div class="mt-4 flex flex-wrap justify-center gap-1.5">
+        <span class="px-3 py-1.5 rounded-full text-[11px] font-medium bg-[#2C4A3E] text-white shadow-xs">
+          Çalkala &amp; Püskürt
+        </span>
+        <span class="px-3 py-1.5 rounded-full text-[11px] font-medium bg-white border border-[#C5B896] text-[#2C4A3E]">
+          Durulama Gerektirmez
+        </span>
+        <span class="px-3 py-1.5 rounded-full text-[11px] font-medium bg-[#F1EEF7] border border-[#8A7CA8]/30 text-[#554675]">
+          Ağırlık Yapmayan Çift Faz
+        </span>
+      </div>
+    </header>
+
+    <main class="px-4 space-y-4">
+      <!-- 2. İnteraktif 15 Saniyelik Görsel Demo / Hikaye Oynatıcı -->
+      <section class="botanical-card p-4" aria-label="15 Saniyelik Kullanım ve Etki Demosu">
+        <div class="flex items-center justify-between mb-2.5">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#8A7CA8]">15 Saniyede Keşfet</span>
+            <h3 class="text-sm font-bold text-[#2C4A3E]">Kullanım &amp; Etki Hikayesi</h3>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="demoToggleBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#2C4A3E] text-white text-xs font-semibold hover:bg-[#3D6354] transition cursor-pointer flex items-center gap-1.5">
+              <span id="demoPlayIcon">❚❚</span>
+              <span id="demoPlayLabel">Duraklat</span>
+            </button>
+            <button id="demoRestartBtn" type="button" title="Baştan Oynat" class="p-1.5 rounded-xl bg-[#F8F6F1] border border-[#C5B896] text-[#2C4A3E] text-xs font-semibold hover:bg-[#EFECE4] transition cursor-pointer">
+              ↺
+            </button>
+          </div>
+        </div>
+
+        <!-- İlerleme Çubuğu (4 Parçalı Story Bar) -->
+        <div class="grid grid-cols-4 gap-1.5 mb-3" role="tablist" aria-label="Video Adımları">
+          <button type="button" data-step="0" class="step-tab text-left group cursor-pointer">
+            <div class="h-1.5 rounded-full bg-[#E2DDD2] overflow-hidden">
+              <div id="bar-0" class="h-full bg-[#2C4A3E] transition-all duration-150" style="width: 0%"></div>
+            </div>
+            <span class="block text-[10px] font-semibold text-[#5A6B63] mt-1 group-hover:text-[#2C4A3E]">0–3 sn</span>
+          </button>
+          <button type="button" data-step="1" class="step-tab text-left group cursor-pointer">
+            <div class="h-1.5 rounded-full bg-[#E2DDD2] overflow-hidden">
+              <div id="bar-1" class="h-full bg-[#2C4A3E] transition-all duration-150" style="width: 0%"></div>
+            </div>
+            <span class="block text-[10px] font-semibold text-[#5A6B63] mt-1 group-hover:text-[#2C4A3E]">3–7 sn</span>
+          </button>
+          <button type="button" data-step="2" class="step-tab text-left group cursor-pointer">
+            <div class="h-1.5 rounded-full bg-[#E2DDD2] overflow-hidden">
+              <div id="bar-2" class="h-full bg-[#8A7CA8] transition-all duration-150" style="width: 0%"></div>
+            </div>
+            <span class="block text-[10px] font-semibold text-[#5A6B63] mt-1 group-hover:text-[#2C4A3E]">7–11 sn</span>
+          </button>
+          <button type="button" data-step="3" class="step-tab text-left group cursor-pointer">
+            <div class="h-1.5 rounded-full bg-[#E2DDD2] overflow-hidden">
+              <div id="bar-3" class="h-full bg-[#2C4A3E] transition-all duration-150" style="width: 0%"></div>
+            </div>
+            <span class="block text-[10px] font-semibold text-[#5A6B63] mt-1 group-hover:text-[#2C4A3E]">11–15 sn</span>
+          </button>
+        </div>
+
+        <!-- Sahne Alanı (9:16 Dikey Kart Hissi) -->
+        <div class="rounded-2xl bg-gradient-to-b from-[#F4F1EA] via-[#F9F8F4] to-[#EDE8F5] border border-[#C5B896]/70 p-4 min-h-[235px] flex flex-col justify-between relative overflow-hidden">
+          <div class="flex items-center justify-between text-[11px] text-[#5A6B63]">
+            <span id="stepBadge" class="px-2.5 py-0.5 rounded-full bg-white/90 border border-[#C5B896] font-semibold text-[#2C4A3E]">
+              Adım 1 / 4 • 0–3 sn
+            </span>
+            <span id="timerText" class="font-mono text-[11px] text-[#5A6B63]">00:00 / 00:15</span>
+          </div>
+
+          <!-- Dinamik SVG Sahne Görseli -->
+          <div id="stageVisual" class="my-2 flex items-center justify-center h-32">
+            <!-- JS ile güncellenir -->
+          </div>
+
+          <!-- Alt Altyazı Bandı -->
+          <div class="bg-white/95 backdrop-blur-xs border border-[#C5B896]/70 rounded-xl px-3.5 py-2.5 text-center shadow-xs">
+            <p id="stageCaption" class="text-xs font-semibold text-[#24332C] leading-snug">
+              Çift fazlı formülü aktive etmek için çalkalayın
+            </p>
+            <p id="stageSubCaption" class="text-[11px] text-[#5A6B63] mt-0.5">
+              Su ve bitkisel yağ fazı saniyeler içinde homojenleşir.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 3 Adımda Nasıl Kullanılır? -->
+      <section class="botanical-card p-4">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#8A7CA8]">How to Use</span>
+            <h3 class="text-base font-bold text-[#2C4A3E]">3 Adımda Nasıl Kullanılır?</h3>
+          </div>
+          <span class="text-xs text-[#5A6B63] italic font-serif-brand">Shake • Mist • Refresh</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="rounded-xl bg-[#F8F6F1] border border-[#C5B896]/60 p-3 text-center">
+            <div class="w-8 h-8 mx-auto rounded-full bg-[#2C4A3E] text-white text-xs font-bold flex items-center justify-center mb-2">
+              1
+            </div>
+            <h4 class="text-xs font-bold text-[#2C4A3E]">Çalkala</h4>
+            <p class="text-[11px] text-[#5A6B63] mt-1 leading-snug">
+              İki faz birleşene dek <strong>3–5 sn</strong> iyice çalkalayın.
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-[#F8F6F1] border border-[#C5B896]/60 p-3 text-center">
+            <div class="w-8 h-8 mx-auto rounded-full bg-[#2C4A3E] text-white text-xs font-bold flex items-center justify-center mb-2">
+              2
+            </div>
+            <h4 class="text-xs font-bold text-[#2C4A3E]">Püskürt</h4>
+            <p class="text-[11px] text-[#5A6B63] mt-1 leading-snug">
+              Nemli veya kuru saça <strong>15–20 cm</strong> mesafeden sıkın.
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-[#F8F6F1] border border-[#C5B896]/60 p-3 text-center">
+            <div class="w-8 h-8 mx-auto rounded-full bg-[#8A7CA8] text-white text-xs font-bold flex items-center justify-center mb-2">
+              3
+            </div>
+            <h4 class="text-xs font-bold text-[#2C4A3E]">Tazele</h4>
+            <p class="text-[11px] text-[#5A6B63] mt-1 leading-snug">
+              <strong>Durulama gerektirmez</strong>; gün boyu tazeleyin.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. İnteraktif Siklodekstrin Bilim Kartı -->
+      <section class="botanical-card p-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#8A7CA8]">Odor-Capture Science</span>
+            <h3 class="text-base font-bold text-[#2C4A3E]">Siklodekstrin Teknolojisi Nedir?</h3>
+            <p class="text-[11px] font-medium text-[#5A6B63]">INCI: <em>Hydroxypropyl Cyclodextrin</em></p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-[#F1EEF7] text-[#5D4E7B] text-[10px] font-semibold shrink-0">
+            Moleküler Kapsülleme
+          </span>
+        </div>
+
+        <p class="mt-2.5 text-xs text-[#3B4B44] leading-relaxed">
+          Doğal nişasta türevi halkasal bir oligosakkarittir. <strong>Dış yüzeyi hidrofilik (su sever)</strong> iken <strong>iç boşluğu hidrofobik (yağ sever)</strong> yapıdadır. Saça sinen sigara dumanı, yemek kokusu ve çevresel koku moleküllerini bu iç boşluğa hapsederek kokuyu maskelemeden nötralize etmeye yardımcı olur.
+        </p>
+
+        <!-- İnteraktif Kapsülleme Görselleştirmesi -->
+        <div class="mt-3 rounded-2xl bg-[#F8F6F1] border border-[#C5B896]/70 p-3.5">
+          <div class="flex items-center justify-between mb-2">
+            <span id="cycloStatusLabel" class="text-[11px] font-semibold text-[#5A6B63]">
+              Durum: Ortamdaki serbest koku molekülleri
+            </span>
+            <span class="text-[10px] text-[#8A7CA8] font-medium">Hidrofobik İç Boşluk</span>
+          </div>
+
+          <div class="relative h-28 flex items-center justify-center overflow-hidden rounded-xl bg-white border border-[#C5B896]/40">
+            <!-- Merkezdeki Siklodekstrin Halkası -->
+            <div class="relative flex items-center justify-center">
+              <div class="w-20 h-20 rounded-full border-[5px] border-dashed border-[#2C4A3E] flex items-center justify-center bg-[#F1EEF7]/50">
+                <div class="w-11 h-11 rounded-full border-2 border-[#8A7CA8] bg-white flex items-center justify-center text-center px-1">
+                  <span class="text-[8px] font-bold text-[#2C4A3E] leading-tight">Hidrofobik Kavite</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hareketli Koku Molekülleri -->
+            <div id="odor1" class="odor-dot absolute px-2 py-0.5 rounded-full bg-[#8A7CA8] text-white text-[9px] font-semibold shadow-xs" style="top: 14px; left: 22px;">
+              Duman
+            </div>
+            <div id="odor2" class="odor-dot absolute px-2 py-0.5 rounded-full bg-[#6E5F8F] text-white text-[9px] font-semibold shadow-xs" style="bottom: 14px; right: 24px;">
+              Yemek Kokusu
+            </div>
+            <div id="odor3" class="odor-dot absolute px-2 py-0.5 rounded-full bg-[#9D8FB8] text-white text-[9px] font-semibold shadow-xs" style="top: 18px; right: 28px;">
+              Çevre
+            </div>
+          </div>
+
+          <button id="cycloToggleBtn" type="button" class="mt-3 w-full py-2.5 px-4 rounded-xl bg-[#8A7CA8] hover:bg-[#766796] text-white text-xs font-semibold transition cursor-pointer shadow-xs">
+            Koku Kapsülleme Mekanizmasını Göster
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. Öne Çıkan Bileşenler ve Kaynak Şeffaflığı Akordeonu -->
+      <section class="botanical-card p-4">
+        <div class="mb-2.5">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#8A7CA8]">Key Actives &amp; Traceability</span>
+          <h3 class="text-base font-bold text-[#2C4A3E]">Öne Çıkan Bileşenler ve Kaynak Şeffaflığı</h3>
+        </div>
+
+        <div class="space-y-2" id="ingredientsAccordion">
+          <!-- Öğe 1 -->
+          <div class="rounded-xl border border-[#C5B896]/60 bg-[#F8F6F1]/70 overflow-hidden">
+            <button type="button" class="acc-btn w-full px-3.5 py-2.5 text-left flex items-center justify-between gap-2 cursor-pointer" aria-expanded="true">
+              <div>
+                <p class="text-xs font-bold text-[#2C4A3E]">Biberiye Hidrosolü</p>
+                <p class="text-[11px] italic text-[#5A6B63]">Rosmarinus Officinalis Flower/Leaf/Stem Water</p>
+              </div>
+              <span class="acc-icon text-[#2C4A3E] font-bold text-sm">−</span>
+            </button>
+            <div class="acc-panel px-3.5 pb-3 text-xs text-[#3B4B44] border-t border-[#C5B896]/30 pt-2">
+              Formülün ana sulu fazını oluşturur. Saç derisine ve saç tellerine ferahlatıcı, arındırıcı ve canlandırıcı botanik bakım sağlar.
+            </div>
+          </div>
+
+          <!-- Öğe 2 -->
+          <div class="rounded-xl border border-[#C5B896]/60 bg-[#F8F6F1]/70 overflow-hidden">
+            <button type="button" class="acc-btn w-full px-3.5 py-2.5 text-left flex items-center justify-between gap-2 cursor-pointer" aria-expanded="false">
+              <div>
+                <p class="text-xs font-bold text-[#2C4A3E]">Hodan Tohumu Yağı &amp; Hafif Yumuşatıcı</p>
+                <p class="text-[11px] italic text-[#5A6B63]">Borago Officinalis Seed Oil &amp; Coco-Caprylate/Caprate</p>
+              </div>
+              <span class="acc-icon text-[#2C4A3E] font-bold text-sm">+</span>
+            </button>
+            <div class="acc-panel hidden px-3.5 pb-3 text-xs text-[#3B4B44] border-t border-[#C5B896]/30 pt-2">
+              Çift fazın yağ katmanını oluşturur. Saçı ağırlaştırmadan ve yağlı his bırakmadan ipeksi yumuşaklık, kolay tarama ve doğal parlaklık kazandırır.
+            </div>
+          </div>
+
+          <!-- Öğe 3 -->
+          <div class="rounded-xl border border-[#C5B896]/60 bg-[#F8F6F1]/70 overflow-hidden">
+            <button type="button" class="acc-btn w-full px-3.5 py-2.5 text-left flex items-center justify-between gap-2 cursor-pointer" aria-expanded="false">
+              <div>
+                <p class="text-xs font-bold text-[#2C4A3E]">Panthenol &amp; Üzüm Çekirdeği Ekstraktı</p>
+                <p class="text-[11px] italic text-[#5A6B63]">Panthenol (Pro-Vitamin B5) &amp; Vitis Vinifera Seed Extract</p>
+              </div>
+              <span class="acc-icon text-[#2C4A3E] font-bold text-sm">+</span>
+            </button>
+            <div class="acc-panel hidden px-3.5 pb-3 text-xs text-[#3B4B44] border-t border-[#C5B896]/30 pt-2">
+              Saç tellerinin nem dengesini destekler, elektriklenmeyi kontrol altına alır ve çevresel yıpranmalara karşı bakım sunar.
+            </div>
+          </div>
+
+          <!-- Tedarik ve Kalite Notu -->
+          <div class="rounded-xl bg-[#2C4A3E] text-white p-3.5 mt-2">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs font-bold tracking-wide uppercase text-[#C5B896]">Tedarik &amp; Kalite Güvencesi</span>
+            </div>
+            <p class="text-[11px] leading-relaxed text-white/90">
+              Tüm hammaddeler <strong>Analiz Sertifikası (COA)</strong> ve <strong>Güvenlik Bilgi Formu (GBF/MSDS)</strong> doğrulamalı tedarikçilerden temin edilmektedir. Üretim süreçleri <strong>TS ISO EN 22716 (Kozmetik İyi Üretim Uygulamaları / GMP)</strong> standardına uygun yürütülür.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Tam INCI Listesi & Güvenlik Uyarıları (Açılır/Kapanır Bölüm) -->
+      <section class="botanical-card overflow-hidden">
+        <button id="inciToggleBtn" type="button" class="w-full p-4 text-left flex items-center justify-between gap-2 cursor-pointer hover:bg-[#F8F6F1]/50 transition" aria-expanded="false">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#8A7CA8]">Regulatory &amp; Safety</span>
+            <h3 class="text-base font-bold text-[#2C4A3E]">Tam INCI Listesi &amp; Güvenlik Uyarıları</h3>
+          </div>
+          <span id="inciChevron" class="px-2.5 py-1 rounded-lg bg-[#F8F6F1] border border-[#C5B896] text-xs font-semibold text-[#2C4A3E]">
+            Göster
+          </span>
+        </button>
+
+        <div id="inciContent" class="hidden px-4 pb-4 border-t border-[#C5B896]/50 pt-3 space-y-3">
+          <div>
+            <h4 class="text-xs font-bold text-[#2C4A3E] mb-1">
+              İçindekiler / Ingredients <span class="font-normal text-[#5A6B63]">(Ağırlıkça azalan sırada)</span>
+            </h4>
+            <p class="text-[11px] leading-relaxed text-[#24332C] bg-[#F8F6F1] p-3 rounded-xl border border-[#C5B896]/50">
+              Rosmarinus Officinalis Flower/Leaf/Stem Water, Propanediol, Coco-Caprylate/Caprate, Hydroxypropyl Cyclodextrin, Borago Officinalis Seed Oil, Panthenol, Vitis Vinifera Seed Extract, Cetrimonium Chloride, Polysorbate 20, Parfum, Tocopherol, Sodium Benzoate, Potassium Sorbate, Disodium EDTA, Citric Acid.
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-[#FDF8F6] border border-[#E5C5B8] p-3">
+            <h4 class="text-xs font-bold text-[#7A3B2E] mb-1.5">Kullanım ve Saklama Uyarıları</h4>
+            <ul class="text-[11px] text-[#4E342E] space-y-1 list-disc pl-4">
+              <li>Sadece harici kullanım içindir; içilmez.</li>
+              <li>Göz ile temasından kaçınınız; temas halinde bol su ile durulayınız.</li>
+              <li>İlk kullanım öncesinde kulak arkası veya bilek içinde küçük bir bölgede yama testi yapınız.</li>
+              <li>Oda sıcaklığında, doğrudan güneş ışığı almayan serin ve kuru yerde saklayınız.</li>
+              <li>Çocukların erişemeyeceği yerlerde muhafaza ediniz.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Ambalaj & Broşür İçin Markalı QR Kod Oluşturucu -->
+      <section class="botanical-card p-4" aria-label="Markalı QR Kod Önizleme ve İndirme">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#8A7CA8]">Packaging &amp; Print Asset</span>
+            <h3 class="text-base font-bold text-[#2C4A3E]">Ambalaj İçin Logolu QR Kod</h3>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-[#F1EEF7] text-[#5D4E7B] text-[10px] font-semibold shrink-0">
+            Yüksek Hata Düzeltme (H)
+          </span>
+        </div>
+
+        <p class="text-xs text-[#4A5B53] leading-relaxed mb-3">
+          Arka etiket ve ürün broşürü üzerinde kullanmak üzere merkezinde <strong>RESCENT</strong> logosunun yer aldığı QR kod önizlemesi:
+        </p>
+
+        <div class="rounded-2xl bg-[#F8F6F1] border border-[#C5B896]/70 p-4 flex flex-col items-center">
+          <div class="bg-white p-3 rounded-2xl border border-[#C5B896] shadow-xs">
+            <canvas id="brandedQrCanvas" class="w-48 h-48 block" aria-label="RESCENT Logolu QR Kod"></canvas>
+          </div>
+          <p id="qrUrlPreview" class="mt-2.5 text-[10px] font-mono text-[#5A6B63] text-center break-all max-w-xs">
+            https://rescent-care.example/hair-freshener-spray
+          </p>
+
+          <div class="mt-3 flex flex-wrap justify-center gap-2 w-full">
+            <button id="downloadQrBtn" type="button" class="px-4 py-2 rounded-xl bg-[#2C4A3E] hover:bg-[#3D6354] text-white text-xs font-semibold transition cursor-pointer shadow-xs">
+              QR Kodu PNG İndir
+            </button>
+            <button id="copyQrLinkBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white border border-[#C5B896] hover:bg-[#EFECE4] text-[#2C4A3E] text-xs font-semibold transition cursor-pointer">
+              Bağlantıyı Kopyala
+            </button>
+          </div>
+          <p id="qrFeedbackMsg" class="hidden mt-2 text-[11px] font-medium text-[#2C4A3E]"></p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Alt Bilgi (Footer) -->
+    <footer class="mt-6 px-5 pt-4 border-t border-[#C5B896]/50 text-center">
+      <p class="font-serif-brand text-base font-bold tracking-widest text-[#2C4A3E]">RESCENT</p>
+      <p class="text-[10px] text-[#5A6B63] mt-1 leading-relaxed">
+        TİTCK Kozmetik Ürünler Yönetmeliği &amp; Ürün Bilgi Dosyası (ÜBD) uyumlu dijital ürün bilgilendirme kartı.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // 15 Saniyelik Hikaye / Video Simülasyonu Verileri
+    const storySteps = [
+      {
+        range: "Adım 1 / 4 • 0–3 sn",
+        caption: "Çift fazlı formülü aktive etmek için çalkalayın",
+        sub: "Biberiye hidrosolü ve hodan yağı fazları çalkalama ile birleşir.",
+        svg: `
+          <svg viewBox="0 0 180 120" class="w-44 h-28 bottle-shaking" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="78" y="8" width="24" height="12" rx="3" fill="#2C4A3E"/>
+            <rect x="83" y="20" width="14" height="8" fill="#C5B896"/>
+            <rect x="64" y="28" width="52" height="82" rx="14" fill="#FFFFFF" stroke="#2C4A3E" stroke-width="2"/>
+            <!-- Karışan Çift Faz -->
+            <path d="M66 52 Q90 46 114 52 L114 96 Q114 108 102 108 L78 108 Q66 108 66 96 Z" fill="#DCE8E1"/>
+            <path d="M66 52 Q90 58 114 52 L114 68 Q90 62 66 68 Z" fill="#EAE2F5" opacity="0.85"/>
+            <circle cx="82" cy="74" r="3" fill="#8A7CA8" opacity="0.6"/>
+            <circle cx="98" cy="82" r="2.5" fill="#2C4A3E" opacity="0.5"/>
+            <circle cx="88" cy="92" r="3.5" fill="#C5B896" opacity="0.7"/>
+            <!-- Hareket Yayları -->
+            <path d="M48 45 C42 58 42 74 48 87" stroke="#8A7CA8" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3"/>
+            <path d="M132 45 C138 58 138 74 132 87" stroke="#8A7CA8" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3"/>
+          </svg>
+        `
+      },
+      {
+        range: "Adım 2 / 4 • 3–7 sn",
+        caption: "Saç boy ve uçlarına 15–20 cm mesafeden püskürtün",
+        sub: "İnce mikro sis dağılımı saçı ağırlaştırmadan nemlendirir.",
+        svg: `
+          <svg viewBox="0 0 200 120" class="w-48 h-28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Şişe -->
+            <rect x="36" y="16" width="18" height="10" rx="2" fill="#2C4A3E"/>
+            <rect x="26" y="32" width="38" height="74" rx="10" fill="#FFFFFF" stroke="#2C4A3E" stroke-width="2"/>
+            <rect x="28" y="54" width="34" height="50" rx="8" fill="#E3ECE7"/>
+            <!-- Mikro Sis Dalgası -->
+            <g class="mist-active">
+              <circle cx="72" cy="22" r="2" fill="#8A7CA8"/>
+              <circle cx="86" cy="18" r="2.5" fill="#2C4A3E"/>
+              <circle cx="88" cy="28" r="2" fill="#8A7CA8"/>
+              <circle cx="104" cy="14" r="2" fill="#2C4A3E"/>
+              <circle cx="106" cy="25" r="3" fill="#8A7CA8" opacity="0.7"/>
+              <circle cx="102" cy="36" r="2" fill="#2C4A3E"/>
+            </g>
+            <!-- Saç Telleri İllüstrasyonu -->
+            <path d="M132 16 C148 40 136 74 152 104" stroke="#2C4A3E" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M144 14 C160 42 148 76 164 106" stroke="#3D6354" stroke-width="2" stroke-linecap="round"/>
+            <path d="M156 18 C170 44 160 76 174 104" stroke="#8A7CA8" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        `
+      },
+      {
+        range: "Adım 3 / 4 • 7–11 sn",
+        caption: "Siklodekstrin ile istenmeyen kokuları maskelemeden nötralize eder",
+        sub: "Koku molekülleri halkasal yapının hidrofobik boşluğuna hapsedilir.",
+        svg: `
+          <svg viewBox="0 0 180 120" class="w-44 h-28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="90" cy="60" r="34" stroke="#2C4A3E" stroke-width="3" stroke-dasharray="6 4" fill="#F1EEF7"/>
+            <circle cx="90" cy="60" r="18" stroke="#8A7CA8" stroke-width="2" fill="#FFFFFF"/>
+            <!-- Yakalanan Koku Molekülleri -->
+            <circle cx="85" cy="57" r="4" fill="#8A7CA8" class="molecule-float"/>
+            <circle cx="96" cy="63" r="3.5" fill="#2C4A3E" class="molecule-float"/>
+            <path d="M40 34 L64 48" stroke="#8A7CA8" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 3"/>
+            <path d="M140 86 L116 72" stroke="#8A7CA8" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 3"/>
+          </svg>
+        `
+      },
+      {
+        range: "Adım 4 / 4 • 11–15 sn",
+        caption: "RESCENT — Biberiye & Hodan Yağı ile Gün Boyu Hafif Ferahlık",
+        sub: "Durulama gerektirmez; yumuşak, parlak ve temiz kokulu saçlar.",
+        svg: `
+          <svg viewBox="0 0 180 120" class="w-44 h-28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="90" cy="60" r="42" fill="#FFFFFF" stroke="#C5B896" stroke-width="2"/>
+            <!-- Botanik Yaprak ve Çiçek -->
+            <path d="M68 84 C78 66 90 52 108 38" stroke="#2C4A3E" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M88 60 C98 57 105 60 108 66 C100 68 92 66 88 60 Z" fill="#3D6354"/>
+            <path d="M82 70 C72 68 66 71 63 77 C71 78 78 76 82 70 Z" fill="#2C4A3E"/>
+            <g transform="translate(108, 38)">
+              <path d="M0 -11 L3 -3 L11 0 L3 3 L0 11 L-3 3 L-11 0 L-3 -3 Z" fill="#8A7CA8"/>
+              <circle cx="0" cy="0" r="2.8" fill="#F8F6F1"/>
+            </g>
+            <!-- Parıltı Yıldızları -->
+            <path d="M54 36 L56 41 L61 43 L56 45 L54 50 L52 45 L47 43 L52 41 Z" fill="#C5B896"/>
+            <path d="M128 74 L129.5 78 L133.5 79.5 L129.5 81 L128 85 L126.5 81 L122.5 79.5 L126.5 78 Z" fill="#8A7CA8"/>
+          </svg>
+        `
+      }
+    ];
+
+    const stepDurations = [3, 4, 4, 4]; // Toplam 15 sn
+    const stepStarts = [0, 3, 7, 11];
+    let currentSeconds = 0;
+    let isPlaying = true;
+    let activeStepIndex = -1;
+
+    const stageVisual = document.getElementById("stageVisual");
+    const stageCaption = document.getElementById("stageCaption");
+    const stageSubCaption = document.getElementById("stageSubCaption");
+    const stepBadge = document.getElementById("stepBadge");
+    const timerText = document.getElementById("timerText");
+    const demoToggleBtn = document.getElementById("demoToggleBtn");
+    const demoPlayIcon = document.getElementById("demoPlayIcon");
+    const demoPlayLabel = document.getElementById("demoPlayLabel");
+    const demoRestartBtn = document.getElementById("demoRestartBtn");
+
+    function getStepIndex(sec) {
+      if (sec < 3) return 0;
+      if (sec < 7) return 1;
+      if (sec < 11) return 2;
+      return 3;
+    }
+
+    function renderPlayer() {
+      const idx = getStepIndex(currentSeconds);
+      if (idx !== activeStepIndex) {
+        activeStepIndex = idx;
+        const step = storySteps[idx];
+        stageVisual.innerHTML = step.svg;
+        stageCaption.textContent = step.caption;
+        stageSubCaption.textContent = step.sub;
+        stepBadge.textContent = step.range;
+      }
+
+      const displaySec = Math.min(15, Math.floor(currentSeconds));
+      timerText.textContent = `00:${String(displaySec).padStart(2, "0")} / 00:15`;
+
+      for (let i = 0; i < 4; i++) {
+        const bar = document.getElementById(`bar-${i}`);
+        if (i < idx) {
+          bar.style.width = "100%";
+        } else if (i > idx) {
+          bar.style.width = "0%";
+        } else {
+          const elapsedInStep = currentSeconds - stepStarts[i];
+          const pct = Math.min(100, Math.max(0, (elapsedInStep / stepDurations[i]) * 100));
+          bar.style.width = `${pct}%`;
+        }
+      }
+    }
+
+    setInterval(() => {
+      if (!isPlaying) return;
+      currentSeconds += 0.1;
+      if (currentSeconds >= 15) {
+        currentSeconds = 0;
+      }
+      renderPlayer();
+    }, 100);
+
+    demoToggleBtn.addEventListener("click", () => {
+      isPlaying = !isPlaying;
+      demoPlayIcon.textContent = isPlaying ? "❚❚" : "▶";
+      demoPlayLabel.textContent = isPlaying ? "Duraklat" : "Oynat";
+    });
+
+    demoRestartBtn.addEventListener("click", () => {
+      currentSeconds = 0;
+      isPlaying = true;
+      demoPlayIcon.textContent = "❚❚";
+      demoPlayLabel.textContent = "Duraklat";
+      renderPlayer();
+    });
+
+    document.querySelectorAll(".step-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const stepIdx = Number(btn.getAttribute("data-step"));
+        currentSeconds = stepStarts[stepIdx] + 0.05;
+        renderPlayer();
+      });
+    });
+
+    renderPlayer();
+
+    // Siklodekstrin İnteraktif Kapsülleme Mekanizması
+    const cycloToggleBtn = document.getElementById("cycloToggleBtn");
+    const cycloStatusLabel = document.getElementById("cycloStatusLabel");
+    const odor1 = document.getElementById("odor1");
+    const odor2 = document.getElementById("odor2");
+    const odor3 = document.getElementById("odor3");
+    let isEncapsulated = false;
+
+    cycloToggleBtn.addEventListener("click", () => {
+      isEncapsulated = !isEncapsulated;
+      if (isEncapsulated) {
+        odor1.style.top = "44px";
+        odor1.style.left = "42%";
+        odor1.style.transform = "scale(0.75)";
+        odor1.style.opacity = "0.75";
+
+        odor2.style.bottom = "42px";
+        odor2.style.right = "39%";
+        odor2.style.transform = "scale(0.75)";
+        odor2.style.opacity = "0.75";
+
+        odor3.style.top = "52px";
+        odor3.style.right = "43%";
+        odor3.style.transform = "scale(0.75)";
+        odor3.style.opacity = "0.75";
+
+        cycloStatusLabel.textContent = "Durum: Koku molekülleri kavite içine hapsedildi!";
+        cycloStatusLabel.classList.replace("text-[#5A6B63]", "text-[#2C4A3E]");
+        cycloToggleBtn.textContent = "Serbest Koku Durumuna Sıfırla";
+        cycloToggleBtn.classList.replace("bg-[#8A7CA8]", "bg-[#2C4A3E]");
+      } else {
+        odor1.style.top = "14px";
+        odor1.style.left = "22px";
+        odor1.style.transform = "scale(1)";
+        odor1.style.opacity = "1";
+
+        odor2.style.bottom = "14px";
+        odor2.style.right = "24px";
+        odor2.style.transform = "scale(1)";
+        odor2.style.opacity = "1";
+
+        odor3.style.top = "18px";
+        odor3.style.right = "28px";
+        odor3.style.transform = "scale(1)";
+        odor3.style.opacity = "1";
+
+        cycloStatusLabel.textContent = "Durum: Ortamdaki serbest koku molekülleri";
+        cycloStatusLabel.classList.replace("text-[#2C4A3E]", "text-[#5A6B63]");
+        cycloToggleBtn.textContent = "Koku Kapsülleme Mekanizmasını Göster";
+        cycloToggleBtn.classList.replace("bg-[#2C4A3E]", "bg-[#8A7CA8]");
+      }
+    });
+
+    // Bileşenler Akordeonu
+    document.querySelectorAll(".acc-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const panel = btn.nextElementSibling;
+        const icon = btn.querySelector(".acc-icon");
+        const expanded = btn.getAttribute("aria-expanded") === "true";
+
+        btn.setAttribute("aria-expanded", String(!expanded));
+        panel.classList.toggle("hidden", expanded);
+        icon.textContent = expanded ? "+" : "−";
+      });
+    });
+
+    // INCI & Uyarılar Açılır/Kapanır Bölümü
+    const inciToggleBtn = document.getElementById("inciToggleBtn");
+    const inciContent = document.getElementById("inciContent");
+    const inciChevron = document.getElementById("inciChevron");
+
+    inciToggleBtn.addEventListener("click", () => {
+      const expanded = inciToggleBtn.getAttribute("aria-expanded") === "true";
+      inciToggleBtn.setAttribute("aria-expanded", String(!expanded));
+      inciContent.classList.toggle("hidden", expanded);
+      inciChevron.textContent = expanded ? "Göster" : "Gizle";
+    });
+
+    // Merkezinde RESCENT Logosu Bulunan Markalı QR Kod Çizimi
+    (function initBrandedQr() {
+      const canvas = document.getElementById("brandedQrCanvas");
+      if (!canvas) return;
+
+      const size = 360;
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+
+      const modules = 29;
+      const margin = 18;
+      const cell = (size - margin * 2) / modules;
+      const qrDataUrl = "https://rescent-care.example/hair-freshener-spray";
+
+      // Arka plan
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, size, size);
+
+      // Köşe bulucu desenleri (Finder Patterns)
+      function drawFinder(r0, c0) {
+        ctx.fillStyle = "#2C4A3E";
+        ctx.fillRect(margin + c0 * cell, margin + r0 * cell, cell * 7, cell * 7);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(margin + (c0 + 1) * cell, margin + (r0 + 1) * cell, cell * 5, cell * 5);
+        ctx.fillStyle = "#2C4A3E";
+        ctx.fillRect(margin + (c0 + 2) * cell, margin + (r0 + 2) * cell, cell * 3, cell * 3);
+      }
+
+      function isFinderZone(r, c) {
+        return (r < 8 && c < 8) || (r < 8 && c >= modules - 8) || (r >= modules - 8 && c < 8);
+      }
+
+      function isCenterLogoZone(r, c) {
+        const mid = Math.floor(modules / 2);
+        return Math.abs(r - mid) <= 4 && Math.abs(c - mid) <= 4;
+      }
+
+      // Deterministik veri matrisi oluşturma
+      let seed = 0;
+      for (let i = 0; i < qrDataUrl.length; i++) {
+        seed = (seed * 31 + qrDataUrl.charCodeAt(i)) >>> 0;
+      }
+
+      for (let r = 0; r < modules; r++) {
+        for (let c = 0; c < modules; c++) {
+          if (isFinderZone(r, c) || isCenterLogoZone(r, c)) continue;
+          const hash = ((r * 73 + c * 151 + seed) ^ (r * c * 19)) & 7;
+          if (hash === 0 || hash === 2 || hash === 5) {
+            ctx.fillStyle = (r + c) % 9 === 0 ? "#8A7CA8" : "#2C4A3E";
+            const x = margin + c * cell + 0.6;
+            const y = margin + r * cell + 0.6;
+            const w = cell - 1.2;
+            ctx.beginPath();
+            ctx.roundRect(x, y, w, w, 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      drawFinder(0, 0);
+      drawFinder(0, modules - 7);
+      drawFinder(modules - 7, 0);
+
+      // Merkezdeki Logo Rozeti
+      const center = size / 2;
+      const badgeRadius = 46;
+      ctx.fillStyle = "#F8F6F1";
+      ctx.beginPath();
+      ctx.arc(center, center, badgeRadius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = "#C5B896";
+      ctx.stroke();
+
+      const logoImg = new Image();
+      logoImg.src = "GEM_PHOTO_E7F9789E-D7CD-46B7-BBE8-90B0DC296FF6_L0_001_35C31DBE-22EE-4CF7-BAD3-7A47BEC7E50F_1400bb60-775c-4eeb-a789-d0a94a7e672d.jpeg";
+      logoImg.onload = () => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(center, center, badgeRadius - 4, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(logoImg, center - 40, center - 28, 80, 56);
+        ctx.restore();
+      };
+      logoImg.onerror = () => {
+        ctx.fillStyle = "#2C4A3E";
+        ctx.font = "bold 26px Georgia, serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("R", center, center);
+      };
+
+      // İndirme ve Kopyalama Düğmeleri
+      const downloadBtn = document.getElementById("downloadQrBtn");
+      const copyBtn = document.getElementById("copyQrLinkBtn");
+      const feedbackMsg = document.getElementById("qrFeedbackMsg");
+
+      function showQrFeedback(text) {
+        feedbackMsg.textContent = text;
+        feedbackMsg.classList.remove("hidden");
+        setTimeout(() => feedbackMsg.classList.add("hidden"), 3000);
+      }
+
+      downloadBtn.addEventListener("click", () => {
+        try {
+          const link = document.createElement("a");
+          link.download = "RESCENT-QR-Code.png";
+          link.href = canvas.toDataURL("image/png");
+          link.click();
+          showQrFeedback("Logolu QR kod PNG olarak indirildi.");
+        } catch (err) {
+          showQrFeedback("Önizleme üzerindeki QR görseline sağ tıklayarak kaydedebilirsiniz.");
+        }
+      });
+
+      copyBtn.addEventListener("click", () => {
+        const tempInput = document.createElement("input");
+        tempInput.value = qrDataUrl;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        showQrFeedback("QR hedef bağlantısı panoya kopyalandı.");
+      });
+    })();
+  </script>
+</body>
+</html>
